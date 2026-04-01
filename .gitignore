@@ -1,0 +1,27 @@
+# Arquivos do sistema (Windows)
+Thumbs.db
+Desktop.ini
+
+# Arquivos do sistema (Mac)
+.DS_Store
+
+# Logs
+*.log
+
+# Node (caso use depois)
+node_modules/
+
+# Configurações de IDE
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Cache
+.cache/
+
+# Arquivos de build (caso use futuramente)
+dist/
+build/
