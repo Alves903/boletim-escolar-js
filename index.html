@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Boletim Escolar</title>
+
+    <style>
+
+        /* dx bonito com roxo preto e branco a interface */
+
+        body {
+
+            /* fundo degrade bonito */
+            background: linear-gradient(135deg, #0a0a0a, #1a001f);
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        /*titulo bonito*/
+        #titulo {   
+            margin-top: 40px;
+            font-size: 32px;
+            color: #c77dff;
+            animation: brilho 2s infinite alternate;
+        }
+
+        /* cria animacao e faz efeito neon */
+        @keyframes brilho {
+            from { text-shadow: 0 0 5px #9d4edd; }
+            to { text-shadow: 0 0 20px #c77dff; }
+        }
+
+        /* arredondar o botao, degrade roxo e sombra no botao */
+        #botao {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 16px;
+            background: linear-gradient(45deg, #7b2cbf, #c77dff);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px #7b2cbf;
+        }
+
+        /* animacao quando passa encima no botao */
+        #botao:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #c77dff;
+        }
+
+        /* caixa que sai o resultado do boletim */
+        #saida {
+            margin-top: 30px;
+            padding: 20px;
+            width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(155, 93, 229, 0.5);
+            text-align: left;
+        }
+
+        /* deixar bonito cada linha de resultado */
+        #saida p {
+            margin: 8px 0;
+            padding: 10px;
+            border-left: 3px solid #9d4edd;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        /* adeixa maior quando passa o mouse por cima */
+        #saida p:hover {
+            transform: scale(1.03);
+        }
+
+        /* linha bonita e separa os resultados */
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c77dff, transparent);
+            margin: 15px 0;
+        }
+
+        /* criado para dar uma cor a cada resultado */
+        .excelente {
+            border-left: 3px solid #c77dff;
+            box-shadow: 0 0 10px #c77dff;
+        }
+
+        .bom {
+            border-left: 3px solid #4cc9f0;
+            box-shadow: 0 0 10px #4cc9f0;
+        }
+
+        .aprovado {
+            border-left: 3px solid #80ed99;
+            box-shadow: 0 0 10px #80ed99;
+        }
+
+        .reprovado {
+            border-left: 3px solid #ff4d6d;
+            box-shadow: 0 0 10px #ff4d6d;
+        }
+
+    </style>
+</head>
+<body>
+        <!-- interface do sistema -->
+    <h1 id="titulo">Sistema de Boletim Escolar</h1>
+
+    <button id="botao" onclick="gerarBoletim()">Gerar Boletim</button>
+
+    <div id="saida"></div>
+            
+
+    <script>
+
+        //mostrar resultado
+        function mostrar(texto, classe = "") {
+            document.getElementById('saida').innerHTML += `<p class="${classe}">${texto}</p>`;
+        }
+
+        //limpa antes de aparecer dnv
+        function limpar() {
+            document.getElementById('saida').innerHTML = '';
+        }
+
+        //gera o boletim, funcao principal
+        function gerarBoletim() {
+
+        limpar();
+
+        //matriz
+        let alunos = [
+            [7, 8, 6],
+            [5, 4, 6],
+            [9, 9, 9]
+        ];
+
+        //para facilitar
+        let maiorMedia = 0;
+        let menorMedia = 10;
+        let aprovados = 0;
+
+        //percorre pelos os alunos
+        for (let i = 0; i < alunos.length; i++) {
+
+            let notas = alunos[i];
+            let soma = 0;
+            let j = 0;
+
+        //percorre nas notas
+        while (j < notas.length) {
+            soma += notas[j];
+            j++;
+        }
+
+        //classifica os aluno
+        let media = soma / notas.length;
+        let resultado = classificarAluno(media);
+
+        let classe = "";
+
+        //aqui é p dx mais bonito os resultados
+        if (resultado === "Excelente") classe = "excelente";
+        else if (resultado === "Bom") classe = "bom";
+        else if (resultado === "Aprovado") classe = "aprovado";
+        else classe = "reprovado";
+
+        //definir a media dos alunos
+        if (media > maiorMedia) maiorMedia = media;
+        if (media < menorMedia) menorMedia = media;
+        if (media >= 6) aprovados++;
+
+        //mostra o resultado dos aluno
+        mostrar("Aluno " + (i + 1) + ": " + media + " - " + resultado, classe);
+        }
+
+            mostrar(`<hr>`);
+            mostrar("Aprovados: " + aprovados);
+            mostrar("Maior média: " + maiorMedia);
+            mostrar("Menor média: " + menorMedia);
+        }
+
+
+        //classificacao dos aluno
+        function classificarAluno(media) {
+            if (media >= 9) return "Excelente";
+            if (media >= 7) return "Bom";
+            if (media >= 6) return "Aprovado";
+            return "Reprovado";
+        }
+
+    </script>
+
+</body>
+</html>
